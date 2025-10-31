@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoParts — всё для вашего автомобиля</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a2d9d5b6b5.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background-color: #f5f7fa;
+            color: #222;
+        }
+
+        /* === NAVBAR === */
+        nav {
+            background-color: #0a0a0a;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+        }
+
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #1e90ff;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            margin: 0;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #1e90ff;
+        }
+
+        /* === HERO === */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;
+            color: #fff;
+            text-align: center;
+            padding: 140px 20px;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.55);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: #e1e1e1;
+            margin-bottom: 40px;
+        }
+
+        .hero .btn-main {
+            padding: 0.9rem 2rem;
+            background-color: #1e90ff;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            color: white;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .hero .btn-main:hover {
+            background-color: #1171cc;
+        }
+
+        /* === CATEGORIES === */
+        .categories {
+            text-align: center;
+            padding: 80px 20px;
+            background: white;
+        }
+
+        .categories h2 {
+            color: #0a0a0a;
+            font-weight: 700;
+            font-size: 2rem;
+            margin-bottom: 40px;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .cat-card {
+            background-color: #f9fafc;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 2rem 1rem;
+            transition: all 0.3s;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .cat-card i {
+            color: #1e90ff;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* === FEATURES === */
+        .features {
+            background-color: #0a0a0a;
+            color: white;
+            padding: 80px 20px;
+        }
+
+        .features h2 {
+            text-align: center;
+            color: #1e90ff;
+            margin-bottom: 50px;
+        }
+
+        .feature-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .feature-box {
+            width: 280px;
+            text-align: center;
+        }
+
+        .feature-box i {
+            font-size: 2.3rem;
+            color: #1e90ff;
+            margin-bottom: 10px;
+        }
+
+        .feature-box h4 {
+            margin-bottom: 10px;
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: #1b1b1b;
+            color: #aaa;
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #1e90ff;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- === NAVBAR === -->
+<nav>
+    <div class="logo"><i class="fa-solid fa-car"></i> AutoParts</div>
+    <ul>
+        <li><a th:href="@{/}">Главная</a></li>
+        <li><a th:href="@{/login}">Вход</a></li>
+        <li><a th:href="@{/register}">Регистрация</a></li>
+    </ul>
+</nav>
+
+<!-- === HERO SECTION === -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Запчасти, которым вы можете доверять</h1>
+        <p>От фильтров до тормозных систем — всё для вашего автомобиля в одном месте</p>
+        <a th:href="@{/login}" class="btn-main"><i class="fa-solid fa-cart-shopping"></i> В каталог</a>
+    </div>
+</section>
+
+<!-- === CATEGORIES === -->
+<section class="categories">
+    <h2>Популярные категории</h2>
+    <div class="cat-grid">
+        <div class="cat-card">
+            <i class="fa-solid fa-gears"></i>
+            <h4>Двигатель</h4>
+            <p>Фильтры, свечи, ремни, масло и всё для ТО</p>
+        </div>
+        <div class="cat-card">
+            <i class="fa-solid fa-car-battery"></i>
+            <h4>Электрооборудование</h4>
+            <p>Аккумуляторы, лампы, стартеры, генераторы</p>
+        </div>
+        <div class="cat-card">
+            <i class="fa-solid fa-car-side"></i>
+            <h4>Кузов</h4>
+            <p>Бамперы, зеркала, двери и элементы отделки</p>
+        </div>
+        <div class="cat-card">
+            <i class="fa-solid fa-truck-monster"></i>
+            <h4>Ходовая часть</h4>
+            <p>Амортизаторы, тормоза, подвеска и рулевое</p>
+        </div>
+    </div>
+</section>
+
+<!-- === FEATURES === -->
+<section class="features">
+    <h2>Почему выбирают нас</h2>
+    <div class="feature-list">
+        <div class="feature-box">
+            <i class="fa-solid fa-clock"></i>
+            <h4>Быстрая доставка</h4>
+            <p>Доставка по всей России за 1–3 дня</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-wallet"></i>
+            <h4>Выгодные цены</h4>
+            <p>Мы предлагаем лучшие цены без наценок</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-headset"></i>
+            <h4>Поддержка 24/7</h4>
+            <p>Наши специалисты всегда на связи</p>
+        </div>
+        <div class="feature-box">
+            <i class="fa-solid fa-star"></i>
+            <h4>Гарантия качества</h4>
+            <p>Работаем только с проверенными брендами</p>
+        </div>
+    </div>
+</section>
+
+<!-- === FOOTER === -->
+<footer>
+    <p>© 2025 AutoParts | <a href="#">Политика конфиденциальности</a> | <a href="#">Контакты</a></p>
+</footer>
+
+</body>
+</html>

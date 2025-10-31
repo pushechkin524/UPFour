@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет — AutoPartsStore</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a2d9d5b6b5.js" crossorigin="anonymous"></script>
+    <style>
+        body {
+            background: radial-gradient(circle at top left, #0a0a0a, #121212, #181818);
+            color: #f4f4f4;
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        nav {
+            background-color: #0a0a0a;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 3rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            color: #1e90ff;
+            font-weight: 600;
+            font-size: 1.6rem;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #1e90ff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1100px;
+            margin: 2rem auto;
+            text-align: center;
+        }
+
+        h1 {
+            color: #1e90ff;
+            margin-bottom: 1rem;
+        }
+
+        .user-info {
+            background: #101010;
+            border-radius: 10px;
+            padding: 1rem 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 15px rgba(30,144,255,0.15);
+            text-align: left;
+        }
+
+        .user-info p {
+            margin: 0.3rem 0;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .info-card {
+            background: #101010;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 0 15px rgba(30,144,255,0.1);
+            transition: 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 25px rgba(30,144,255,0.25);
+        }
+
+        .info-card h3 {
+            color: #1e90ff;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-card p {
+            color: #aaa;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-main {
+            background: #1e90ff;
+            border: none;
+            color: #fff;
+            padding: 0.6rem 1rem;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            background: #1171cc;
+        }
+
+        /* MODALS */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background: #101010;
+            color: #fff;
+            border-radius: 10px;
+            border: 1px solid #1e90ff;
+            padding: 1.5rem;
+            margin: 5% auto;
+            width: 80%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal h2 {
+            color: #1e90ff;
+            margin-bottom: 1rem;
+        }
+
+        .cart-item, .order-item, .review-item {
+            background: #151515;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.7rem;
+            border-left: 4px solid #1e90ff;
+        }
+
+        .modal-footer {
+            text-align: right;
+            margin-top: 1rem;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #1e90ff;
+        }
+
+        footer {
+            background: #0a0a0a;
+            color: #777;
+            text-align: center;
+            padding: 1rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body>
+<!-- NAVBAR -->
+<nav>
+    <div class="logo"><i class="fa-solid fa-car"></i> AutoPartsStore</div>
+    <ul>
+        <li><a th:href="@{/}"><i class="fa-solid fa-house"></i> Главная</a></li>
+        <li>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-outline-light btn-sm">Выход</button>
+            </form>
+        </li>
+    </ul>
+</nav>
+
+<!-- DASHBOARD -->
+<div class="container">
+    <h1><i class="fa-solid fa-user-gear"></i> Личный кабинет</h1>
+
+    <div class="user-info">
+        <p><strong>Имя пользователя:</strong> <span sec:authentication="name"></span></p>
+        <p><strong>Роль:</strong> Пользователь</p>
+    </div>
+
+    <div class="alert alert-success text-start">
+        <i class="fa-solid fa-circle-info"></i> У вас есть доступ к покупкам и оформлению заказов.
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="info-card">
+            <h3><i class="fa-solid fa-box-open"></i> Каталог</h3>
+            <p>Просматривайте автозапчасти и добавляйте в корзину</p>
+            <a th:href="@{/products}" class="btn-main">Открыть каталог</a>
+        </div>
+
+        <div class="info-card">
+            <h3><i class="fa-solid fa-cart-shopping"></i> Корзина</h3>
+            <p>Ваши добавленные товары</p>
+            <button class="btn-main" onclick="openCart()">Открыть корзину</button>
+        </div>
+
+        <div class="info-card">
+            <h3><i class="fa-solid fa-clipboard-list"></i> Заказы</h3>
+            <p>Просмотр истории заказов</p>
+            <button class="btn-main" onclick="openOrders()">Мои заказы</button>
+        </div>
+
+
+    </div>
+</div>
+
+<!-- MODALS -->
+<div id="cartModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeCart()">&times;</span>
+        <h2>🛒 Моя корзина</h2>
+        <div id="cartItems"></div>
+        <div class="modal-footer">
+            <p id="cartTotal"><strong>Итого: 0 руб.</strong></p>
+            <button class="btn-main" onclick="createOrder()">Оформить заказ</button>
+        </div>
+    </div>
+</div>
+
+<div id="ordersModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeOrders()">&times;</span>
+        <h2>📋 Мои заказы</h2>
+        <div id="ordersList"></div>
+    </div>
+</div>
+
+
+<div id="addReviewModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeAddReview()">&times;</span>
+        <h2>Добавить отзыв</h2>
+        <form id="reviewForm">
+            <div class="mb-3">
+                <label for="productSelect" class="form-label">Товар:</label>
+                <select id="productSelect" class="form-select" required></select>
+            </div>
+            <div class="mb-3">
+                <label for="ratingSelect" class="form-label">Рейтинг:</label>
+                <select id="ratingSelect" class="form-select" required>
+                    <option value="">Выберите рейтинг</option>
+                    <option value="1">1 ⭐</option>
+                    <option value="2">2 ⭐</option>
+                    <option value="3">3 ⭐</option>
+                    <option value="4">4 ⭐</option>
+                    <option value="5">5 ⭐</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="commentInput" class="form-label">Комментарий:</label>
+                <textarea id="commentInput" class="form-control" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="btn-main w-100">Отправить отзыв</button>
+        </form>
+    </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2025 AutoPartsStore | Личный кабинет</p>
+</footer>
+
+<!-- JavaScript функционал -->
+<script>
+    // ====== Корзина ======
+    function openCart() {
+        document.getElementById('cartModal').style.display = 'block';
+        loadCart();
+    }
+    function closeCart() {
+        document.getElementById('cartModal').style.display = 'none';
+    }
+    function loadCart() {
+        fetch('/api/cart/my')
+            .then(r => r.json())
+            .then(data => {
+                const itemsDiv = document.getElementById('cartItems');
+                let total = 0;
+                itemsDiv.innerHTML = '';
+                data.forEach(item => {
+                    total += item.quantity * item.price;
+                    itemsDiv.innerHTML += `
+                        <div class="cart-item">
+                            <p><strong>${item.productName}</strong> — ${item.quantity} шт. × ${item.price} ₽</p>
+                            <button class="btn btn-danger btn-sm" onclick="removeFromCart(${item.id})">Удалить</button>
+                        </div>`;
+                });
+                document.getElementById('cartTotal').innerHTML = `<strong>Итого: ${total} ₽</strong>`;
+            });
+    }
+    function removeFromCart(id) {
+        fetch(`/api/cart/${id}`, { method: 'DELETE' }).then(loadCart);
+    }
+    function createOrder() {
+        fetch('/api/cart/my')
+            .then(r => r.json())
+            .then(items => {
+                const orderItems = items.map(i => ({ productId: i.productId, quantity: i.quantity }));
+                return fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderItems)
+                });
+            })
+            .then(r => {
+                if (r.ok) {
+                    alert('Заказ оформлен!');
+                    closeCart();
+                }
+            });
+    }
+
+    // ====== Заказы ======
+    function openOrders() {
+        document.getElementById('ordersModal').style.display = 'block';
+        fetch('/api/orders/my')
+            .then(r => r.json())
+            .then(data => {
+                const list = document.getElementById('ordersList');
+                list.innerHTML = data.map(o => `
+                    <div class="order-item">
+                        <h5>Заказ #${o.id} — ${o.totalAmount} ₽</h5>
+                        <p>Статус: ${o.status}</p>
+                        <p>Дата: ${o.orderDate}</p>
+                    </div>`).join('');
+            });
+    }
+    function closeOrders() { document.getElementById('ordersModal').style.display = 'none'; }
+
+    function loadAvailableProducts() {
+        fetch('/api/orders/my')
+            .then(r => r.json())
+            .then(orders => {
+                const productSet = new Set();
+                orders.forEach(o => o.orderItems?.forEach(i => productSet.add(JSON.stringify({ id: i.productId, name: i.productName }))));
+                availableProducts = Array.from(productSet).map(p => JSON.parse(p));
+            });
+    }
+
+    function openAddReview() {
+        document.getElementById('addReviewModal').style.display = 'block';
+        const select = document.getElementById('productSelect');
+        select.innerHTML = '<option value="">Выберите товар</option>';
+        availableProducts.forEach(p => {
+            select.innerHTML += `<option value="${p.id}">${p.name}</option>`;
+        });
+    }
+    function closeAddReview() {
+        document.getElementById('addReviewModal').style.display = 'none';
+        document.getElementById('reviewForm').reset();
+    }
+    document.getElementById('reviewForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const review = {
+            productId: +document.getElementById('productSelect').value,
+            rating: +document.getElementById('ratingSelect').value,
+            comment: document.getElementById('commentInput').value
+        };
+        fetch('/api/reviews', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(review) })
+            .then(r => { if (r.ok) { alert('Отзыв добавлен!'); closeAddReview(); openReviews(); } });
+    });
+
+    // ====== Закрытие модалок кликом вне ======
+    window.onclick = e => ['cartModal', 'ordersModal', 'reviewsModal', 'addReviewModal']
+        .forEach(id => { const m = document.getElementById(id); if (e.target === m) m.style.display = 'none'; });
+</script>
+</body>
+</html>
